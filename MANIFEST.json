@@ -1,0 +1,69 @@
+{
+ "team": "team12-quantization",
+ "files": [
+  {
+   "file": "v5/model/moe.py",
+   "lines": 304,
+   "sha256": "e9d4a890638fd893d250cd337afebee5d639aba10883e8c3127cfca896b8cf2e",
+   "rewritten": true,
+   "kind": "module"
+  },
+  {
+   "file": "v5/model/mtp.py",
+   "lines": 113,
+   "sha256": "dff59bbae0c0d226f22247e92259e294b7a08622afc86a1f9b422f30a0ed2234",
+   "rewritten": true,
+   "kind": "module"
+  },
+  {
+   "file": "v5/model/norms.py",
+   "lines": 55,
+   "sha256": "b4a0ee3d178aace7f902edb522557d2faa29ec43669fb2372be182d570ba82f6",
+   "rewritten": true,
+   "kind": "module"
+  },
+  {
+   "file": "v5/model/embedding_head.py",
+   "lines": 256,
+   "sha256": "b12c6a20ef0554d8034e0eeaf0fd30eef1b9d18da97d5c56c0710e1accac1459",
+   "rewritten": true,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/__init__.py",
+   "lines": 1,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rewritten": false,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/model/__init__.py",
+   "lines": 1,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rewritten": false,
+   "kind": "helper"
+  },
+  {
+   "file": "tests/gates/test_embedding_head.py",
+   "lines": 71,
+   "sha256": "5f952e977e001a4c7a6ad40d2fa04b012a4e38c169916590ccfd9eefa5bfc42f",
+   "rewritten": true,
+   "kind": "test"
+  },
+  {
+   "file": "tests/gates/test_embedding_head_parity.py",
+   "lines": 18,
+   "sha256": "606646afa2d1b851c9597ab3079e9b92f7f05e65428a973e4c9d265b52a248bf",
+   "rewritten": true,
+   "kind": "test"
+  },
+  {
+   "file": "README.md",
+   "lines": 43,
+   "sha256": "0f37aa0e8e1c3551d13794af8f8208a5f7b23a8d4a5b5e80b6fd25c98c5fc41d",
+   "rewritten": false,
+   "kind": "readme"
+  }
+ ],
+ "missing": []
+}
