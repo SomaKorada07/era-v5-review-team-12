@@ -215,8 +215,8 @@ class MoERouter(nn.Module):
 def grouped_gemm_ref(a: torch.Tensor, b: torch.Tensor, offsets: torch.Tensor, bound: int) -> torch.Tensor:
     """Torch reference of triton_grouped_gemm_offsets: rows offsets[e]:offsets[e+1] of a times b[e]. CPU stand-in for the Triton kernel (reads offsets on the host,
     which is free on CPU); the CUDA path never calls it."""
-    off = offsets.tolist()
-    return torch.cat([a[off[e]:off[e + 1]] @ b[e] for e in range(b.shape[0])], 0) if a.shape[0] else a.new_zeros(0, b.shape[2])
+    off = offsets.tolist(); bs = b.unbind(0)       # unbind once: b[e] per expert made autograd build a full [E, d, h] zero tensor per expert in the backward
+    return torch.cat([a[off[e]:off[e + 1]] @ bs[e] for e in range(len(bs))], 0) if a.shape[0] else a.new_zeros(0, b.shape[2])
 
 
 class MoEFFN(nn.Module):
