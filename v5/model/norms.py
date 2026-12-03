@@ -44,11 +44,13 @@ class RMSNorm(nn.Module):
 
 
 class RMSNormSwishGate(nn.Module):
-    """g * silu(RMSNorm(x)) (official Gated DeltaNet output gate)."""
+    """RMSNorm(x) * silu(g): the Gated DeltaNet output gate, with the activation on the GATE (as in Qwen3-Next `Qwen3NextRMSNormGated`: norm, then gain, then times silu(gate)).
+    The activation and the product are computed in fp32 and cast back once to the dtype of RMSNorm(x)."""
 
     def __init__(self, dim: int, eps: float = 1e-6):
         super().__init__()
         self.norm = RMSNorm(dim, eps)
 
     def forward(self, x: torch.Tensor, g: torch.Tensor) -> torch.Tensor:
-        return g * F.silu(self.norm(x))
+        y = self.norm(x)
+        return (y.float() * F.silu(g.float())).to(y.dtype)
