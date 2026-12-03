@@ -1,7 +1,7 @@
 """V5 RMSNorm and RMSNorm-swish-gate.  [v5prod/v5/model/norms.py]
 
 SOURCES: V4 recurrence_model_3b_moe.py RMSNorm 700-733 and FusedRMSNormSwishGate 847-867 (read-only copy in _v4_ref/models/).
-CHANGES: (1) statistics AND the normalisation are computed in fp32 and cast back once; V4's torch fallback computed the variance in fp32 but cast it
+CHANGES: (1) statistics AND the normalisation are computed in fp32 and cast to the input dtype once, BEFORE the gain (so a bf16 output is rounded twice: after the normalisation and after the gain product; Qwen3-Next's RMSNormGated does the same); V4's torch fallback computed the variance in fp32 but cast it
 to the input dtype before rsqrt and multiplied the bf16 input (rsqrt in bf16), which differs from V4's own Triton kernel (fp32 internally).
 (2) the gain is applied in the input dtype after the cast (a fp32 gain under a bf16 model is cast, never promotes the activation).
 The Triton kernel (V4 kernels/triton_rmsnorm.py, 495 lines) is NOT wired yet: it needs the GPU for its gate (forward and backward vs this file).
