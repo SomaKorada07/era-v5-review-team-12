@@ -150,6 +150,10 @@ class MoERouter(nn.Module):
         keep [B, T] bool (red-team L5): masked positions (padding, skipped documents) are left out of the balance loss and of the load counts; they are still routed."""
         B, T, _ = x.shape
         E, K = self.cfg.num_experts, self.cfg.top_k
+        if T == 0:                                                              # empty batch: nothing to route; E / (K * T) below would divide by zero
+            z = torch.zeros((), dtype=torch.float32, device=x.device)
+            self.last_metrics = {"balance_loss": z, "z_loss": z, "max_load_frac": z}
+            return torch.zeros(B, 0, K, dtype=torch.long, device=x.device), torch.zeros(B, 0, K, dtype=torch.float32, device=x.device), z
         with torch.autocast(device_type=x.device.type, enabled=False):          # fp32 router matmul (R03 S1)
             raw = F.linear(x.float(), self.gate.weight.float())                 # [B, T, E]
         scores = torch.sigmoid(raw)                                             # unbiased gate values, in (0, 1)
